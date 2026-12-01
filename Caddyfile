@@ -1,0 +1,30 @@
+# Caddy obtains and renews the HTTPS certificate for $DOMAIN automatically
+# (Let's Encrypt / ZeroSSL). The domain's A/AAAA record must point at this host
+# and ports 80 + 443 must be reachable.
+{$DOMAIN} {
+	encode zstd gzip
+
+	# Request bodies are tiny JSON documents.
+	request_body {
+		max_size 64KB
+	}
+
+	reverse_proxy app:8000 {
+		# Conversion + optional translation can take a while.
+		transport http {
+			read_timeout 180s
+			write_timeout 180s
+		}
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

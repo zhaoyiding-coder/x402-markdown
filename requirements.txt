@@ -1,0 +1,11 @@
+# Runtime dependencies (pinned versions verified with the test suite).
+x402[fastapi,evm,httpx,extensions]==2.29.0
+fastapi==0.165.0
+starlette==1.10.0
+uvicorn[standard]==0.55.0
+httpx==0.29.0
+pydantic==2.14.4
+trafilatura==2.4.0
+pymupdf==2.2
+charset-normalizer==3.5.3
+py3langid==0.4.0

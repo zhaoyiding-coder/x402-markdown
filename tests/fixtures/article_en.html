@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Understanding Payment Protocols | Example Blog</title>
+</head>
+<body>
+<header><nav><a href="/">Home</a> | <a href="/about">About</a> | <a href="/login">Log in</a></nav></header>
+<div class="ad">BUY NOW! Limited offer on widgets, click here!</div>
+<main>
+<article>
+<h1>Understanding Payment Protocols</h1>
+<p>HTTP has reserved the status code 402 Payment Required since the early days of the web, but for decades nobody agreed on how a server should actually ask for money. This article walks through how modern protocols finally put that status code to work.</p>
+<h2>Why micropayments matter</h2>
+<p>Many useful services cost a fraction of a cent to run per request. Subscriptions and API keys add friction that is far larger than the value of a single call, which is why <a href="https://example.org/micropayments">micropayments</a> keep coming back as an idea.</p>
+<ul>
+<li>No account or signup is required for the caller.</li>
+<li>Each request is paid individually and settles quickly.</li>
+<li>Machines and autonomous agents can pay without a human in the loop.</li>
+</ul>
+<h2>Comparing approaches</h2>
+<table>
+<thead><tr><th>Approach</th><th>Setup cost</th><th>Per-call cost</th></tr></thead>
+<tbody>
+<tr><td>API key with monthly plan</td><td>High</td><td>Low</td></tr>
+<tr><td>Pay per call over HTTP 402</td><td>None</td><td>Exact</td></tr>
+</tbody>
+</table>
+<h3>Implementation notes</h3>
+<p>The server answers an unpaid request with a 402 response describing what it accepts. The client signs a payment authorization, retries the same request, and the server verifies and settles it before returning the content.</p>
+<ol>
+<li>Request the resource.</li>
+<li>Receive the payment requirements.</li>
+<li>Retry with a signed payment.</li>
+</ol>
+</article>
+</main>
+<footer><p>Copyright 2026 Example Blog. All rights reserved. <a href="/privacy">Privacy</a></p></footer>
+</body>
+</html>
